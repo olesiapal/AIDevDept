@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "models": {
+    "manager": "gpt-5.5",
+    "developer": "gpt-5.5",
+    "ideologist": "gpt-5.5",
+    "critic": "claude-sonnet-4-6"
+  },
+  "runtime": {
+    "provider_mode": "local-simulator",
+    "token_policy": "unlimited",
+    "parallel_agents": 6,
+    "auto_relaunch": true,
+    "max_retries": 5,
+    "agent_step_delay_ms": 900
+  },
+  "github": {
+    "default_repo": "",
+    "branch_prefix": "uros/sprint-"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "name": "ai-dev-department",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Autonomous AI development department with manager, dev agents, ideologist and critic workflows.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "concurrently -n server,client -c cyan,magenta \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "node server/index.js",
+    "dev:client": "vite --config client/vite.config.js --host 0.0.0.0",
+    "build": "vite build --config client/vite.config.js",
+    "start": "node server/index.js",
+    "check": "node --check server/index.js && node --check server/storage.js && node --check server/orchestrator/SprintRunner.js && node --check server/orchestrator/AgentPool.js && node --check server/orchestrator/DevAgent.js && node --check server/orchestrator/AgentSmokeTest.js && node --check server/tools/deviceLab.js && node --check server/tools/commandSandbox.js && node --check server/tools/modelPatchGenerator.js && node --check server/tools/repoWorkspace.js && node --check server/tools/ownership.js && node --check server/tools/pipelineExecutor.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "latest",
+    "@octokit/rest": "^21.1.0",
+    "@tanstack/react-query": "^5.64.2",
+    "concurrently": "^9.1.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "framer-motion": "^11.15.0",
+    "lucide-react": "^0.468.0",
+    "openai": "^4.77.0",
+    "p-limit": "^6.2.0",
+    "pixelmatch": "^7.2.0",
+    "pngjs": "^7.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "simple-git": "^3.27.0",
+    "vite": "^6.0.7",
+    "ws": "^8.18.0",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "playwright": "^1.60.0",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17"
+  }
+}
